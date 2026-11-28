@@ -10,6 +10,7 @@ Then open http://127.0.0.1:8000/docs for interactive documentation.
 from collections import defaultdict
 
 from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from sqlalchemy import text
 
@@ -69,6 +70,12 @@ def evaluate_gate(baseline_run_id, candidate_run_id):
 
 
 # --------------------------------------------------------------- endpoints
+@app.get("/", include_in_schema=False)
+def home():
+    """Send visitors of the bare URL to the interactive docs."""
+    return RedirectResponse("/docs")
+
+
 @app.get("/health", tags=["system"])
 def health():
     """Check that the API is up and can reach the database."""
