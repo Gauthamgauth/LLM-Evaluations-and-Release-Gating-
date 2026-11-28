@@ -9,10 +9,11 @@ Then open http://127.0.0.1:8000/docs for interactive documentation.
 """
 from collections import defaultdict
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import text
 
+from config import API_KEY
 from db import (engine, get_eval_items, get_run, get_run_results,
                 list_gate_decisions, list_runs, save_gate_decision)
 from gate import compare, decide
@@ -132,8 +133,13 @@ def preview_gate(baseline: int, candidate: int):
 
 
 @app.post("/gate", response_model=GateResult, status_code=201, tags=["release gate"])
-def run_gate(request: GateRequest):
-    """Compare two runs and SAVE the decision in gate_decisions (same as gate.py)."""
+def run_gate(request: GateRequest, x_api_key: str | None = Header(None)):
+    """Compare two runs and SAVE the decision in gate_decisions (same as gate.py).
+
+    If the API_KEY environment variable is set, send it in the X-API-Key header.
+    """
+    if API_KEY and x_api_key != API_KEY:  # stop strangers writing to the database
+        raise HTTPException(status_code=401, detail="Missing or wrong X-API-Key header")
     category_deltas, overall, latency, decision, reasons = evaluate_gate(
         request.baseline_run_id, request.candidate_run_id)
     gate_id = save_gate_decision(request.candidate_run_id, request.baseline_run_id,

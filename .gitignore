@@ -6,6 +6,9 @@
 __pycache__/
 *.pyc
 
+# Database backups (contain all your data)
+backup.sql
+
 # Streamlit local secrets
 .streamlit/secrets.toml
 
