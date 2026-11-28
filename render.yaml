@@ -1,0 +1,15 @@
+# Render Blueprint: Render reads this file and creates the API service automatically.
+services:
+  - type: web
+    name: llm-release-gate-api
+    runtime: python
+    plan: free
+    region: ohio                      # same region as the Neon database
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false                   # Render asks you to paste the Neon string
+      - key: API_KEY
+        generateValue: true           # Render creates a random secret for POST /gate
