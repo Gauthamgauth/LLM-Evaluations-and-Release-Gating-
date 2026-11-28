@@ -1,0 +1,15 @@
+# Secrets: NEVER commit (API keys, database password)
+.env
+
+# Virtual environment and Python cache
+.venv/
+__pycache__/
+*.pyc
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
