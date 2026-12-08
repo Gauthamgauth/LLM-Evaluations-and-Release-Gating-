@@ -129,7 +129,8 @@ def get_run_results(run_id):
         return [dict(r) for r in conn.execute(sql, {"run_id": run_id}).mappings()]
 
 
-# ---------- gate_decisions ----------
+
+# gate_decisions 
 
 def save_gate_decision(run_id, baseline_run_id, decision, category_deltas, reasons):
     """Save a PASS / WARN / BLOCK verdict comparing a run to its baseline."""

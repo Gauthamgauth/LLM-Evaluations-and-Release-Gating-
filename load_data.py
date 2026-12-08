@@ -48,7 +48,7 @@ def main():
     count = upsert_eval_items(items)
     print(f"Loaded {count} items from {path}")
 
-    # Show what's now in the database
+    ## in the database 
     in_db = get_eval_items()
     by_category = Counter(i["category"] for i in in_db)
     print(f"eval_items table now has {len(in_db)} items:")

@@ -26,7 +26,7 @@ app = FastAPI(
 )
 
 
-# ------------------------------------------------------------------ models
+#  models
 class GateRequest(BaseModel):
     baseline_run_id: int
     candidate_run_id: int
@@ -43,7 +43,9 @@ class GateResult(BaseModel):
     saved_gate_id: int | None = None   # set only when saved (POST)
 
 
-# ----------------------------------------------------------------- helpers
+
+
+#  helpers
 def load_completed_run(run_id):
     """Like gate.load_completed_run, but returns HTTP errors instead of exiting."""
     run = get_run(run_id)
@@ -69,7 +71,7 @@ def evaluate_gate(baseline_run_id, candidate_run_id):
     return category_deltas, overall, latency, decision, reasons
 
 
-# --------------------------------------------------------------- endpoints
+# endpoints
 @app.get("/", include_in_schema=False)
 def home():
     """Send visitors of the bare URL to the interactive docs."""
