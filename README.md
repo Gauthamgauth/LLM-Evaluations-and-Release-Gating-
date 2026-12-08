@@ -249,7 +249,3 @@ python -m uvicorn api:app --reload
 - 83 items is enough to catch clear regressions, not small ones; more items per category would make the gate more reliable.
 - Repeating each run several times would separate real changes from run-to-run noise.
 - The gate could run automatically in a CI pipeline (for example GitHub Actions) whenever a new model version is proposed.
-
-## License
-
-This project is for learning and portfolio purposes. No license has been chosen yet.
